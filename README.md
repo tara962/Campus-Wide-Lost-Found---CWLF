@@ -1,5 +1,19 @@
-# UBC CWLF
-## UBC Campus-Wide Lost & Found!
+# UBC Campus-Wide Lost & Found
+
+A full-stack web app for recording and tracking lost-and-found items.
+
+## Features
+- Add items and update their status
+- Filter by location and type, or sort by newest date
+- See lost, found and claimed totals
+
+## Built with
+TypeScript, HTML, CSS, REST API, Vitest
+
+## Run it
+pnpm install
+pnpm start      # http://localhost:3000
+pnpm test
 
 ### Project Specification
 
@@ -12,15 +26,6 @@ Admin would record each item's description, item category (typeOfItem), location
 Note: Each item has a unique number that associates the digital record with the physical item, and this acts as an id for objects.
 
 This application is useful because instead of requiring people to travel between buildings and on a consistent basis, checking whether their items have been found, they can contact any admin with access to this system, who can help them locate their belongings, without the hassle of physically searching through hundreds of lost objects.
-
-## User Interview:
-Interviewed: My friend, a UBC student.
-
-What I learned: 
-* When my friend loses something and is searching for it, they keep the following things in mind: location they lost it, what the item looks like, and what day they lost it. My friend also mentioned that it would be useful to have a filter tool that allows people to search through all the lost and found items in the system, since UBC is a very big campus with many people, therefore likely to have many lost items, which can be tedious to search through.
-
-What I changed:
-* After interviewing my friend, I decided to include the following fields to describe each defined item: description of the item, location it was last seen (or location it was found), and the date it was last seen. Also, I really liked their filtering suggestion, so I decided that was something I wanted to implement in my program.
 
 ## User Stories
 
@@ -142,17 +147,3 @@ Frontend
 * `ItemApi` is an interface with one method per endpoint, and `HttpItemApi` implements it by calling the functions in `api.ts`
 * `view/items.ts` has functions that turn client values into text and page text into client values
 * `Dashboard` finds the page's elements through `requireElement`, wires the forms and buttons, and calls an `ItemApi`. It shows either the result (using `view/items.ts`) or the error message. `browser.ts` is the only place that builds an `HttpItemApi` with the real `fetch` and a `Dashboard`
-
-Strengths
-1. Each rule lives in the one class that owns the data, so a rule change is local. `Date` checks that day, month and year are in range, `Item` checks that the tag number is at least 1 and refuses to change a `Claimed` item, and `Collection` checks that tag numbers are unique. Changing one rule, for example allowing tag number 0, requires editing one constructor only
-2. State is private and the collection makes copies so callers cannot break the invariant. `Collection` keeps its items in a private array, and `viewCollection()` returns a copy, so pushing to or sorting the returned array cannot add a duplicate or reorder the stored items. `sortByDate()` and the two filter methods also work on copies. 
-
-Weaknesses and how to improve them
-1. Callers can change an item without going through `Collection`. `viewCollection()` copies the array, but the `Item` objects inside it are the real ones. `updateItem` in `routes.ts` calls `findItem` and then `item.updateItemStatus(...)` directly, so `Collection` never sees the change. If `Collection` later had to react to a status change, for example keeping a count, recording an audit log of who claimed what, or keeping a sorted index up to date, every direct caller would silently bypass it, and the fix would mean finding each one. 
-    * Improvement: add `updateStatus(tagNum, status): Result<Item, string>` to `Collection`, which finds the item, applies the `Claimed` rule and returns a copy. Make `findItem` return a read-only view of the item, so the handler has no way to mutate it.
-2. The three statuses (Lost, Found, Claimed) are hard-coded in the model. The `Claimed` rule is one `if` inside `Item.updateItemStatus`, and `getSummary()` has a separate field and counter for each of `Lost`, `Found` and `Claimed`. Adding a new status or rule like "a Found item cannot go back to Lost", means editing in many places: the `Status` type, the `if` in `updateItemStatus`, the fixed fields in `getSummary()`, etc. 
-    * Improvement: keep the valid statuses in one list, such as `const statuses = ["Lost", "Found", "Claimed"]`, and check a status with `if (!statuses.includes(givenStatus)) { return "invalid status"; }`. `getSummary()` would loop over the same list to count the items with each status. A new status would then be one new entry in the list
-        * Improvement: keep the valid statuses in one list, and for each status keep the list of statuses it may change to. `updateItemStatus` would check the new status against that list instead of using an `if`, and `getSummary()` would loop over the statuses to count them. A new status or rule would then be a change to those lists only.
-
-## Demo Video
-https://youtu.be/_YBOw6sW5XI

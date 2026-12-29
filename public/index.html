@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +15,7 @@
 	<!-- relative paths only: this page may be served under a path prefix -->
 	<link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 	<header>
 		<h1>UBC Lost & Found</h1>
@@ -24,73 +26,75 @@
 	<main>
 		<p id="message" class="message" role="status"></p>
 
-		<section>
-			<h2>Add an item</h2>
-			<form id="add-form">
-				<div class="field">
-					<label for="add-tag">Tag number</label>
-					<input id="add-tag" type="number" min="1" required>
-				</div>
-				<div class="field">
-					<label for="add-description">Description</label>
-					<input id="add-description" required>
-				</div>
-				<div class="field">
-					<label for="add-type">Type</label>
-					<select id="add-type">
-						<option>Device</option>
-						<option>Clothing</option>
-						<option>Bag/Wallet</option>
-						<option>Other</option>
-					</select>
-				</div>
-				<div class="field">
-					<label for="add-location">Location</label>
-					<select id="add-location">
-						<option>Library</option>
-						<option>UBC Nest</option>
-						<option>Gym/Rec</option>
-						<option>Restaurant</option>
-						<option>Residence Hall</option>
-						<option>Other</option>
-					</select>
-				</div>
-				<div class="field">
-					<label for="add-date">Date lost or found</label>
-					<input id="add-date" type="date" required>
-				</div>
-				<div class="field">
-					<label for="add-status">Status</label>
-					<select id="add-status">
-						<option>Lost</option>
-						<option>Found</option>
-						<option>Claimed</option>
-					</select>
-				</div>
-				<button type="submit">Add item</button>
-			</form>
-		</section>
+		<div class="panel">
+			<section>
+				<h2>Add an item</h2>
+				<form id="add-form">
+					<div class="field">
+						<label for="add-tag">Tag number</label>
+						<input id="add-tag" type="number" min="1" required>
+					</div>
+					<div class="field">
+						<label for="add-description">Description</label>
+						<input id="add-description" required>
+					</div>
+					<div class="field">
+						<label for="add-type">Type</label>
+						<select id="add-type">
+							<option>Device</option>
+							<option>Clothing</option>
+							<option>Bag/Wallet</option>
+							<option>Other</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="add-location">Location</label>
+						<select id="add-location">
+							<option>Library</option>
+							<option>UBC Nest</option>
+							<option>Gym/Rec</option>
+							<option>Restaurant</option>
+							<option>Residence Hall</option>
+							<option>Other</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="add-date">Date lost or found</label>
+						<input id="add-date" type="date" required>
+					</div>
+					<div class="field">
+						<label for="add-status">Status</label>
+						<select id="add-status">
+							<option>Lost</option>
+							<option>Found</option>
+							<option>Claimed</option>
+						</select>
+					</div>
+					<button type="submit">Add item</button>
+				</form>
+			</section>
 
-		<section>
-			<h2>Change an item's status</h2>
-			<form id="update-form">
-				<div class="field">
-					<label for="update-tag">Tag number</label>
-					<input id="update-tag" type="number" min="1" required>
-				</div>
-				<div class="field">
-					<label for="update-status">New status</label>
-					<select id="update-status">
-						<option>Lost</option>
-						<option>Found</option>
-						<option>Claimed</option>
-					</select>
-				</div>
-				<button type="submit">Update status</button>
-			</form>
-		</section>
+			<section>
+				<h2>Change an item's status</h2>
+				<form id="update-form">
+					<div class="field">
+						<label for="update-tag">Tag number</label>
+						<input id="update-tag" type="number" min="1" required>
+					</div>
+					<div class="field">
+						<label for="update-status">New status</label>
+						<select id="update-status">
+							<option>Lost</option>
+							<option>Found</option>
+							<option>Claimed</option>
+						</select>
+					</div>
+					<button type="submit">Update status</button>
+				</form>
+			</section>
+		</div>
 
-		<section>
+		<section class="records">
 			<h2>Items</h2>
 			<div class="controls">
 				<div class="field">
@@ -124,4 +128,5 @@
 
 	<script src="app.js"></script>
 </body>
+
 </html>
